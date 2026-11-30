@@ -8,6 +8,7 @@ Depois: git add -A && git commit -m "..." && git push origin main main:gh-pages
 """
 import html
 import json
+import os
 import shutil
 import sys
 from datetime import datetime
@@ -58,7 +59,8 @@ def main():
         f"<h1>Relatório HTML→PDF (TCE.IO WeasyPrint vs iText hotfix)</h1>"
         f"<p style='font-size:18px;background:#eef6ff;padding:8px;border-left:4px solid #036'>"
         f"<b>Teste executado em {teste:%d/%m/%Y às %H:%M:%S}</b> · relatório gerado em {datetime.now():%d/%m/%Y %H:%M}</p>"
-        f"<p>Harness <code>curl-conversao-pdf/comparar</code>. "
+        f"<p>Local: API desta branch + WeasyPrint <code>{os.environ.get('WEASY_URL', 'https://10.24.0.21:8443')}</code>. "
+        f"Referência: iText do hotfix (siaiconsultashotfix.tce.govrn). Harness <code>curl-conversao-pdf/comparar</code>. "
         f"Critério: todas as métricas zeradas. <code>fora_da_margem</code> = conteúdo além da margem @page de 36pt; <code>colunas_divergentes</code> = tabelas cuja fração de largura de alguma coluna difere mais de 6 pontos percentuais do iText.</p>"
         f"<h2 id=resultado>RESULTADO: {'OK' if ok_total == total else 'FALHA'} ({ok_total}/{total} casos)</h2>"
         f"<table><tr><th>Caso</th><th>páginas</th>{cab}<th>status</th></tr>{''.join(linhas)}</table>"
