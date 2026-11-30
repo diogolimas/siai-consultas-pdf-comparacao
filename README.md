@@ -1,6 +1,6 @@
 # Comparação HTML→PDF — SIAI Consultas (LRF)
 
-Relatório 71/71 OK: WeasyPrint (TCE.IO) vs iText (hotfix). Teste de 30/11/2026 09:09.
+Relatório 77/77 OK: WeasyPrint (TCE.IO) vs iText (hotfix). Teste de 30/11/2026 10:07.
 
 Abrir: https://diogolimas.github.io/siai-consultas-pdf-comparacao/
 
