@@ -3,7 +3,8 @@
 Uso (depois de `python comparar.py` no harness):
     python gerar_relatorio.py [pasta_saida_do_harness]
 Copia itext.pdf -> hotfix_<caso>.pdf e weasy.pdf -> local_<caso>.pdf e reescreve index.html.
-Depois: git add -A && git commit -m "..." && git push  (o workflow pages publica).
+Depois: git add -A && git commit -m "..." && git push origin main main:gh-pages
+(o Pages serve a branch gh-pages; não há workflow de deploy).
 """
 import html
 import json
@@ -29,6 +30,7 @@ def nome_caso(caso):
 
 def main():
     resultado = json.loads((SAIDA / "resultado.json").read_text(encoding="utf-8"))
+    teste = datetime.fromtimestamp((SAIDA / "resultado.json").stat().st_mtime)
     for antigo in AQUI.glob("*.pdf"):
         antigo.unlink()
     linhas, secoes, ok_total = [], [], 0
@@ -54,7 +56,9 @@ def main():
         f"<!doctype html><html lang=pt-BR><head><meta charset=utf-8><title>Comparacao PDF LRF</title>"
         f"<style>{ESTILO}</style></head><body>"
         f"<h1>Relatório HTML→PDF (TCE.IO WeasyPrint vs iText hotfix)</h1>"
-        f"<p>Gerado em {datetime.now():%d/%m/%Y %H:%M} pelo harness <code>curl-conversao-pdf/comparar</code>. "
+        f"<p style='font-size:18px;background:#eef6ff;padding:8px;border-left:4px solid #036'>"
+        f"<b>Teste executado em {teste:%d/%m/%Y às %H:%M:%S}</b> · relatório gerado em {datetime.now():%d/%m/%Y %H:%M}</p>"
+        f"<p>Harness <code>curl-conversao-pdf/comparar</code>. "
         f"Critério: todas as métricas zeradas. <code>fora_da_margem</code> = conteúdo além da margem @page de 36pt.</p>"
         f"<h2 id=resultado>RESULTADO: {'OK' if ok_total == total else 'FALHA'} ({ok_total}/{total} casos)</h2>"
         f"<table><tr><th>Caso</th><th>páginas</th>{cab}<th>status</th></tr>{''.join(linhas)}</table>"
@@ -62,9 +66,9 @@ def main():
     (AQUI / "index.html").write_text(pagina, encoding="utf-8")
     (AQUI / "README.md").write_text(
         "# Comparação HTML→PDF — SIAI Consultas (LRF)\n\n"
-        f"Relatório {ok_total}/{total} OK: WeasyPrint (TCE.IO) vs iText (hotfix).\n\n"
+        f"Relatório {ok_total}/{total} OK: WeasyPrint (TCE.IO) vs iText (hotfix). Teste de {teste:%d/%m/%Y %H:%M}.\n\n"
         "Abrir: https://diogolimas.github.io/siai-consultas-pdf-comparacao/\n\n"
-        "Regerar: rodar `python comparar.py` em `../curl-conversao-pdf/comparar`, depois `python gerar_relatorio.py` e dar push.\n",
+        "Regerar: rodar `python comparar.py` em `../curl-conversao-pdf/comparar`, depois `python gerar_relatorio.py` e `git push origin main main:gh-pages`.\n",
         encoding="utf-8")
     print(f"{ok_total}/{total} OK -> {AQUI / 'index.html'}")
 
