@@ -16,7 +16,7 @@ from pathlib import Path
 AQUI = Path(__file__).parent
 SAIDA = Path(sys.argv[1]) if len(sys.argv) > 1 else AQUI.parent / "curl-conversao-pdf" / "comparar" / "saida"
 METRICAS = ("paginas_excedentes", "sobreposicoes", "cruzam_borda", "numeros_faltando",
-            "numeros_partidos", "fora_da_pagina", "fora_da_margem")
+            "numeros_partidos", "fora_da_pagina", "fora_da_margem", "colunas_divergentes")
 ESTILO = ("body{font-family:Segoe UI,sans-serif;margin:16px} table{border-collapse:collapse;width:100%}"
           " td,th{border:1px solid #ccc;padding:4px 8px;font-size:13px} .ok{color:#0a6} .fail{color:#b00}"
           " .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} iframe{width:100%;height:480px;border:1px solid #999}"
@@ -59,7 +59,7 @@ def main():
         f"<p style='font-size:18px;background:#eef6ff;padding:8px;border-left:4px solid #036'>"
         f"<b>Teste executado em {teste:%d/%m/%Y às %H:%M:%S}</b> · relatório gerado em {datetime.now():%d/%m/%Y %H:%M}</p>"
         f"<p>Harness <code>curl-conversao-pdf/comparar</code>. "
-        f"Critério: todas as métricas zeradas. <code>fora_da_margem</code> = conteúdo além da margem @page de 36pt.</p>"
+        f"Critério: todas as métricas zeradas. <code>fora_da_margem</code> = conteúdo além da margem @page de 36pt; <code>colunas_divergentes</code> = tabelas cuja fração de largura de alguma coluna difere mais de 6 pontos percentuais do iText.</p>"
         f"<h2 id=resultado>RESULTADO: {'OK' if ok_total == total else 'FALHA'} ({ok_total}/{total} casos)</h2>"
         f"<table><tr><th>Caso</th><th>páginas</th>{cab}<th>status</th></tr>{''.join(linhas)}</table>"
         f"{''.join(secoes)}</body></html>")
